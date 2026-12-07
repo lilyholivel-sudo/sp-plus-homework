@@ -4,9 +4,8 @@ import sqlite3
 from pathlib import Path
 from time import perf_counter
 
-import info
-import settings
-from vseved import Vseved
+from . import info, settings
+from .vseved import Vseved
 
 
 class Letopis:
@@ -22,7 +21,7 @@ class Letopis:
     REAL_COLUMNS = {"frame_rate", "page_width", "page_height"}
 
     def __init__(self, database_path=None, data_dir=None):
-        self.database_path = Path(database_path or Path(__file__).with_name("sp.sqlite3"))
+        self.database_path = Path(database_path or settings.DATABASE)
         self.data_dir = Path(data_dir or settings.DATADIR).resolve()
         extractor_columns = {
             name for member_name in dir(info) if member_name.startswith("get_")
@@ -58,6 +57,7 @@ class Letopis:
 
     def save_files(self, paths):
         """Replace the table with metadata for all supplied files."""
+        self.database_path.parent.mkdir(parents=True, exist_ok=True)
         count = 0
         names = ", ".join(f'"{name}"' for name in self.columns)
         placeholders = ", ".join("?" for _ in self.columns)
