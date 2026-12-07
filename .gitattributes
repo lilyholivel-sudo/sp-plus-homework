@@ -1,0 +1,3 @@
+/data/** -text
+/work/archive_inspect/unpacked/** -text
+/sp.sqlite3 -text

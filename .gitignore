@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+work/tmp*/
+work/course_reference/
+work/archive_inspect/
+.Rhistory
